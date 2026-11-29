@@ -2643,7 +2643,7 @@ function reelWarm() {
 }
 function reelsSync(k) {
   let box = document.getElementById("reels");
-  if (k === null) { if (box) { document.body.classList.remove("reels"); if (!box.dataset.go) box.remove(); } if (reelAudio) { reelAudio.pause(); reelAudio.removeAttribute("src"); reelAudio = null; } reelUnlocked = false; setTimeout(reelWarm, 1500); return; }
+  if (k === null) { if (box) { document.body.classList.remove("reels"); if (!box.dataset.go) box.remove(); } if (reelAudio) { reelAudio.pause(); reelAudio.removeAttribute("src"); reelAudio = null; } reelUnlocked = false; warmIdle(2500); return; }
   document.body.classList.add("reels");
   try { audio.pause(); } catch {}
   if (box && box.classList.contains("warm")) { box.classList.remove("warm"); try { box.querySelector("iframe").contentWindow.postMessage({ t: "show", k }, "*"); } catch {} return; }
@@ -2654,8 +2654,14 @@ function reelsSync(k) {
   document.body.appendChild(box);
 }
 /* warm up the clips page while the home page is idle, so the tab opens at once */
-{ const go = () => { try { reelWarm(); } catch {} }; /* starts as soon as the home page is up, so even a quick tap on «نفحات» finds it ready */
-  if (document.readyState === "complete") setTimeout(go, 150); else window.addEventListener("load", () => setTimeout(go, 150), { once: true }); }
+/* the clips page is prepared only while the user is not touching the screen (no tap, scroll or key for a moment),
+   so preparing it never makes a tap wait. A quick tap on «نفحات» before that simply opens it directly. */
+let warmTm = 0;
+const warmPoke = () => { if (warmTm) { clearTimeout(warmTm); warmTm = setTimeout(warmGo, 2500); } };
+function warmGo() { warmTm = 0; try { reelWarm(); } catch {} }
+function warmIdle(ms) { clearTimeout(warmTm); warmTm = setTimeout(warmGo, ms); }
+["pointerdown", "touchstart", "scroll", "keydown"].forEach(e => addEventListener(e, warmPoke, { capture: true, passive: true }));
+if (document.readyState === "complete") warmIdle(1500); else window.addEventListener("load", () => warmIdle(1500), { once: true });
 let reelAudio = null, reelUnlocked = false;
 /* iPhone only lets sound start from a tap. The tap on «نفحات» happens here, not inside the clips page,
    so the shared player for the clips is created and unlocked here, during that tap, and handed to the page. */
