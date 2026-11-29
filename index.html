@@ -516,10 +516,10 @@ dialog.sharedlg::backdrop{background:rgba(30,20,8,.55);backdrop-filter:blur(4px)
   backdrop-filter:blur(10px);box-shadow:0 -10px 30px rgba(30,20,8,.25);padding-bottom:env(safe-area-inset-bottom,0px)}
 .player::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--gold)}
 .player .wrap{padding-block:9px 11px;display:grid;gap:4px}
-.pclose{position:absolute;top:-46px;inset-inline-start:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+.pclose{position:absolute;top:-13px;inset-inline-start:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
   background:var(--night);color:var(--night-ink);border:1px solid #C9A24B;box-shadow:0 6px 16px rgba(0,0,0,.35);padding:0;z-index:2}
 .pclose:hover{background:#3a2a12;color:#F0D78C}
-.pclose svg{width:16px;height:16px}
+.pclose svg{width:13px;height:13px}
 body.pclosed{--player-h:0px}
 body.pclosed .player{display:none}
 body.typing .player{display:none}
@@ -3791,8 +3791,9 @@ if (lr) { setQueue(lr.c.tracks.map(t => BY_KEY.get(lr.c.id + ":" + t.id)), lr.ke
 .tg-chips span{font-size:.76rem;border:1px solid rgba(227,195,106,.3);background:rgba(227,195,106,.08);color:var(--tn-ink);border-radius:999px;padding:3px 10px}
 .tg-act{display:flex;align-items:center;gap:8px;margin-top:14px}
 .tg-act .sp{flex:1}
-.tg-btn{font:inherit;font-size:.9rem;font-weight:600;border-radius:999px;padding:9px 20px;cursor:pointer;border:1px solid rgba(227,195,106,.45);background:rgba(42,31,18,.6);color:var(--tn-ink);
+.tg-btn{white-space:nowrap;flex:none;font:inherit;font-size:.9rem;font-weight:600;border-radius:999px;padding:9px 20px;cursor:pointer;border:1px solid rgba(227,195,106,.45);background:rgba(42,31,18,.6);color:var(--tn-ink);
   transition:transform .18s var(--tg-ease),box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tport button{white-space:nowrap}
 .tg-btn:active{transform:scale(.95)}
 .tg-btn.pri{background:var(--tn-btn);color:#1A1209;border-color:transparent;box-shadow:0 10px 24px -8px rgba(227,195,106,.55)}
 .tg-skip{font:inherit;font-size:.82rem;background:none;border:0;color:var(--tn-faint);cursor:pointer;padding:6px 4px;-webkit-tap-highlight-color:transparent}
