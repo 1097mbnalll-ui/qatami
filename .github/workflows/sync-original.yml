@@ -1,0 +1,33 @@
+name: Add new recordings from the original site
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-original
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add what is new to app/catalog.json
+        run: python tools/sync_from_original.py
+      - name: Save the catalog
+        run: |
+          if git diff --quiet -- app/catalog.json; then echo "no change"; exit 0; fi
+          python -c "import json; c=json.load(open('app/catalog.json', encoding='utf-8')); assert c['collections']"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add app/catalog.json
+          git commit -m "App catalog: add new recordings from the original site"
+          git push
