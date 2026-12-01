@@ -29,6 +29,8 @@ def main():
 
     ids = {t["id"] for c in cat["collections"] for t in c["tracks"]}
     urls = {t["url"] for c in cat["collections"] for t in c["tracks"]}
+    # recordings already joined into one track per night, or left out on purpose
+    urls |= set(cat.get("syncSkip", []))
     by_id = {c["id"]: c for c in cat["collections"]}
     added = []
     for col in fresh["collections"]:
